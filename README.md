@@ -3,13 +3,13 @@
 > Exploring the convergence structure of the Collatz sequence through delay embeddings,
 > phase portraits, and the surprising role of the **Euler totient function φ**.
 
-[![Interactive Demo](https://img.shields.io/badge/demo-GitHub%20Pages-ff8c00?style=flat-square)](https://kugguk2022.github.io/collatz_rupert_delay_embedding/)
+[Visualization availability](#interactive-visualization)
 [![Python](https://img.shields.io/badge/python-3.10%2B-4bb6ff?style=flat-square)](https://www.python.org/)
 [![Plotly](https://img.shields.io/badge/plotly-interactive-00e5cc?style=flat-square)](https://plotly.com/python/)
 
 ## Preview
 
-[![Collatz Rupert Delay Embedding Preview](docs/assets/preview.png)](https://kugguk2022.github.io/collatz_rupert_delay_embedding/)
+![Collatz Rupert Delay Embedding Preview](docs/assets/preview.png)
 ---
 
 ## Why This Matters Now
@@ -42,8 +42,7 @@ n = 27  →  112 steps  →  peak value 9,232  →  collapses to 1
 ```
 
 The interactive Plotly visualization (4 tabs: funnel, 2-D embed, 3-D phase portrait,
-sequence log) is available at the link above or by opening `collatz_n27_funnel.html`
-locally.
+sequence log) is described below; see [availability status](#interactive-visualization) before attempting to run it.
 
 ---
 
@@ -184,6 +183,8 @@ case but is consistent with all computed trajectories.
 
 ## Interactive Visualization
 
+**Availability:** The previously linked demo used the former owner's Pages address. A live demo under EncapsulatorP has not been verified. The advertised root files `generate_n27_plotly.py`, `collatz_n27_funnel.html`, and `docs/index.html` are absent from the current branch. The generation and hosting instructions below are historical reference until those files are restored and validated.
+
 The file `collatz_n27_funnel.html` is a standalone Plotly visualization (~75 KB,
 no server required). It contains four interactive tabs:
 
@@ -211,7 +212,8 @@ git add docs/
 git commit -m "feat: add interactive Plotly n=27 funnel viz"
 git push
 # Then: Settings → Pages → Source: Deploy from /docs
-# Live at: https://kugguk2022.github.io/collatz_rupert_delay_embedding/
+# Expected URL after deployment (not verified live):
+# https://encapsulatorp.github.io/collatz_rupert_delay_embedding/
 ```
 
 ---
