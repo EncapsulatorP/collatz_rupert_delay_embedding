@@ -1,7 +1,7 @@
 # Collatz · Rupert · Delay Embedding
 
-> Exploring the convergence structure of the Collatz sequence through delay embeddings,
-> phase portraits, and the surprising role of the **Euler totient function φ**.
+> Exploring Collatz trajectories through delay embeddings, phase portraits,
+> and questions about the Euler totient function φ.
 
 [Visualization availability](#interactive-visualization)
 [![Python](https://img.shields.io/badge/python-3.10%2B-4bb6ff?style=flat-square)](https://www.python.org/)
@@ -32,13 +32,13 @@ This is a research program statement, not a proved theorem here; see
 
 ## Overview
 
-This repository studies the Collatz trajectory of **n = 27** — the first integer with a
-stopping time exceeding 100 steps — through the lens of delay embeddings. The key finding
-is that the *geometry* of the phase portrait is not accidental: it is structured by the
-Euler totient function and the multiplicative order of 3 in (ℤ / 2^k ℤ)*.
+This repository studies the Collatz trajectory of **n = 27** through delay
+embeddings. It is the smallest positive starting value whose **total stopping
+time** exceeds 100 transitions under the map below. We count transitions to
+the first 1, including every individual halving.
 
 ```
-n = 27  →  112 steps  →  peak value 9,232  →  collapses to 1
+n = 27  →  111 transitions (112 terms)  →  peak value 9,232  →  1
 ```
 
 The interactive Plotly visualization (4 tabs: funnel, 2-D embed, 3-D phase portrait,
@@ -59,9 +59,10 @@ The **conjecture** (still unproven) is that every positive integer eventually re
 
 ### Why n = 27 is special
 
-Among all integers up to some bound, n = 27 holds an anomalously long stopping time.
-This is not a numerical coincidence — it is rooted in the totient structure of 27, as
-explained below.
+The trajectory first falls below 27 at step 96 and reaches 1 at step 111.
+Among starts from 1 through 100, the longest total stopping time is 118,
+attained by 97. The multiplicative order calculations below do not explain
+these stopping times.
 
 ---
 
@@ -84,38 +85,35 @@ Every point lies on exactly one of two affine lines, determined by the parity of
 | Even | x(t)/2 | 1/2 |
 | Odd | 3·x(t)+1 | 3 |
 
-The points are *not* uniformly distributed along these lines. They cluster at dyadic
-scales 2^k, and the number of distinct residue classes at each scale is **φ(2^k)**.
-This is why the 2-D scatter has a self-similar, progressively thinning structure as
-you zoom toward the origin.
+The number φ(2^k) counts all odd classes modulo 2^k. A finite trajectory
+may revisit a class or miss it entirely. An empirical count must specify
+the trajectory, which terms are included, and the scale k.
 
 ### What the 3-D portrait shows
 
-The helical structure in (x(t), x(t+1), x(t+2)) space arises from the odd/even
-alternation of the Collatz rule. Each full revolution of the helix corresponds to one
-complete cycle of residues mod 2^k — a cycle whose length is exactly **φ(2^k) / 2**.
-The long spiral of n = 27 before final collapse is a geometric signature of the
-totient structure of 27 itself.
+For positive inputs, an odd step is always followed by an even step.
+Consecutive even steps are also possible. A spiral in the plot does not
+by itself establish any period modulo 2^k.
 
 ---
 
 ## Connection to the Euler Totient Function φ
 
-This is the central mathematical thread of the project. The connections range from
-exact algebraic equalities to geometric consequences visible directly in the plots.
+The algebraic identities below apply to specified sets of integers.
+Drawing conclusions about a single trajectory requires additional evidence.
 
 ### 1 · Multiplicative order and orbit lengths
 
-The Collatz map acting on odd residues mod 2^k has orbit structure governed by:
+For multiplication by 3 on odd classes modulo 2^k,
 
 ```
 ord_{2^k}(3) = λ(2^k) = φ(2^k) / 2 = 2^{k-2}     (k ≥ 3)
 ```
 
-where λ is the Carmichael function. The cluster scales you see in the delay
-embedding at each level k are exactly the orbits of size φ(2^k).
+where λ is the Carmichael function. This describes repeated multiplication
+by 3. Collatz also adds 1 and divides by powers of 2.
 
-### 2 · Why n = 27 is maximally delayed: primitive roots
+### 2 · A primitive root modulo 27
 
 The key algebraic fact is:
 
@@ -124,60 +122,51 @@ ord_{27}(2) = 18 = φ(27)
 ```
 
 **2 is a primitive root mod 27.** The powers {2¹, 2², ..., 2¹⁸} cycle through *all*
-φ(27) = 18 invertible residues before repeating — the maximum possible order. In
-practice this means:
+φ(27) = 18 invertible classes before repeating. This calculation alone
+implies no stopping-time record. A comparison using the order of 2
+modulo 24 is undefined because gcd(2, 24) = 2.
 
-- When the n = 27 trajectory passes through the 2-adic funnel (repeated halving),
-  it exhausts the full orbit before finding a shortcut to 1.
-- The delay embedding points for n = 27 are **maximally spread** in phase space
-  rather than clustering early — the 3-D portrait shows a long spiral before collapse.
-- This is a structural reason why n = 27 holds the stopping-time record for n ≤ 100.
+### 3 · Exact counts for one Syracuse step
 
-Contrast with n = 24: ord_{24}(2) < φ(24), so the trajectory short-circuits and
-stops in far fewer steps.
-
-### 3 · The Syracuse map and exact φ counts
-
-If we project out the even steps and track only odd values — the *Syracuse map*
-T(n) = (3n+1) / 2^{ν₂(3n+1)} — then the distribution of halving exponents is
-exactly controlled by φ:
+The odd-to-odd Syracuse step is T(n) = (3n+1) / 2^{ν₂(3n+1)}, where ν₂
+counts factors of 2. For integers k ≥ 2 and 1 ≤ j < k,
 
 ```
-# { odd n in [1, 2^k] : ν₂(3n+1) = j } = φ(2^j) / 2 = 2^{j-2}     (j ≥ 2)
+# { odd n in [1, 2^k] : ν₂(3n+1) = j } = 2^{k-j-1}
 ```
 
-This is a **direct equality**, not an approximation. In the delay embedding built
-from only the odd steps of n = 27, the cluster sizes at each level are precisely
-these φ values.
+Indeed, the condition is 3n + 1 ≡ 2^j (mod 2^{j+1}). Since 3 is odd,
+this selects one odd class modulo 2^{j+1}. The interval contains
+2^{k-j-1} complete blocks of that length. For k = 5 and j = 2,
+the four inputs are 1, 9, 17 and 25. This counts starting values
+across a full interval. It makes no claim about frequencies along
+the trajectory of 27.
 
-### 4 · Self-similarity ratio
+### 4 · Density of odd integers
 
-The density of points at scale 2^k relative to 2^{k+1} in the 2-D delay plot is:
+Exactly half the classes modulo 2^k are odd for k ≥ 1.
 
 ```
 φ(2^k) / 2^k  =  1/2     for all k ≥ 1
 ```
 
-The totient ratio for powers of 2 is always 1/2, which is why the self-similar
-"thinning" in the delay scatter is perfectly geometric with ratio 2.
+This identity alone does not give a scaling law for points in a delay plot.
 
 ### 5 · Stopping time and totient: statistical connection
 
-Empirically, integers n for which 2 is a primitive root mod n (i.e. ord_n(2) = φ(n))
-tend to have longer-than-average Collatz stopping times. The primitive-root condition
-means there is no "shortcut" in the multiplicative structure — the trajectory must
-traverse the full orbit before descending. This remains a conjecture for the general
-case but is consistent with all computed trajectories.
+Do odd starting values n > 1 for which 2 is a primitive root modulo n
+tend to have longer total stopping times than other odd starts of
+similar size? This is an untested hypothesis here.
 
 ### Summary table
 
 | Connection | Type |
 |---|---|
-| ord_{2^k}(3) = φ(2^k)/2 → cluster scales in delay plot | Exact, algebraic |
-| 2 is primitive root mod 27 → maximal spread in 3-D portrait | Exact, explains n=27 anomaly |
-| Syracuse halving-count distribution = φ(2^j)/2 | Exact formula |
-| Delay embedding self-similarity ratio = φ(2^k)/2^k = 1/2 | Geometric consequence |
-| Stopping time correlated with primitive-root structure of n | Statistical / conjectural |
+| ord_{2^k}(3) = φ(2^k)/2 for k ≥ 3 | Exact algebraic identity |
+| 2 is a primitive root modulo 27 | Exact algebraic identity |
+| Syracuse count on [1, 2^k] for 1 ≤ j < k | Exact count of starting values |
+| φ(2^k)/2^k = 1/2 for k ≥ 1 | Exact density of odd classes |
+| Total stopping time and primitive roots | Untested hypothesis |
 
 ---
 
@@ -191,7 +180,7 @@ no server required). It contains four interactive tabs:
 | Tab | Content |
 |-----|---------|
 | **Funnel (All n)** | All Collatz trajectories n ∈ [1, 80]; n=27 highlighted orange; Linear/Log-Y toggle |
-| **Delay Embed 2D** | Scatter of (x(t), x(t+1)) for all n; n=27 outermost; Linear/Log-Log toggle |
+| **Delay Embed 2D** | Scatter of (x(t), x(t+1)) for starts 2 through 80, with 27 highlighted in orange. Linear and log-log views. |
 | **Phase Portrait 3D** | (x(t), x(t+1), x(t+2)) for n=27, colour-coded by time step; fully rotatable |
 | **Sequence Log** | Bar chart (even=blue, odd=orange) + log₂ overlay, with peak annotation |
 
