@@ -57,9 +57,9 @@ x(t+1) = 3·x(t) + 1        if x(t) is odd
 
 The **conjecture** (still unproven) is that every positive integer eventually reaches 1.
 
-### Why n = 27 is special
+### What we observe for n = 27
 
-The trajectory first falls below 27 at step 96 and reaches 1 at step 111.
+**Finite observation.** The trajectory first falls below 27 at step 96 and reaches 1 at step 111.
 Among starts from 1 through 100, the longest total stopping time is 118,
 attained by 97. The multiplicative order calculations below do not explain
 these stopping times.
@@ -128,19 +128,24 @@ modulo 24 is undefined because gcd(2, 24) = 2.
 
 ### 3 · Exact counts for one Syracuse step
 
-The odd-to-odd Syracuse step is T(n) = (3n+1) / 2^{ν₂(3n+1)}, where ν₂
-counts factors of 2. For integers k ≥ 2 and 1 ≤ j < k,
+The odd-to-odd Syracuse step is S(n) = (3n+1) / 2^{ν₂(3n+1)}, where ν₂
+counts factors of 2. For integers k ≥ 2 and 1 ≤ j < k, distinguish two questions.
 
 ```
-# { odd n in [1, 2^k] : ν₂(3n+1) = j } = 2^{k-j-1}
+Exactly j halvings     # { odd n in [1, 2^k] : ν₂(3n+1) = j } = 2^{k-j-1}
+At least j halvings    # { odd n in [1, 2^k] : ν₂(3n+1) ≥ j } = 2^{k-j}
 ```
 
-Indeed, the condition is 3n + 1 ≡ 2^j (mod 2^{j+1}). Since 3 is odd,
-this selects one odd class modulo 2^{j+1}. The interval contains
-2^{k-j-1} complete blocks of that length. For k = 5 and j = 2,
-the four inputs are 1, 9, 17 and 25. This counts starting values
-across a full interval. It makes no claim about frequencies along
-the trajectory of 27.
+For **at least** j, the congruence 3n + 1 ≡ 0 (mod 2^j) selects one
+odd class because 3 is invertible. This count also holds at j = k.
+For **exactly** j, the congruence 3n + 1 ≡ 2^j (mod 2^{j+1}) selects
+one odd class at the finer scale. Each full interval contains half
+as many starts in that class.
+
+For k = 5 and j = 2, eight inputs qualify for at least two halvings.
+They are 1, 5, 9, 13, 17, 21, 25 and 29. Only 1, 9, 17 and 25 qualify
+for exactly two. Both rows count starting values across a full interval.
+Neither specifies frequencies along the trajectory of 27.
 
 ### 4 · Density of odd integers
 
@@ -166,7 +171,8 @@ similar size? This is an untested hypothesis here.
 | 2 is a primitive root modulo 27 | Exact algebraic identity |
 | Syracuse count on [1, 2^k] for 1 ≤ j < k | Exact count of starting values |
 | φ(2^k)/2^k = 1/2 for k ≥ 1 | Exact density of odd classes |
-| Total stopping time and primitive roots | Untested hypothesis |
+| 27 reaches 1 after 111 transitions and peaks at 9,232 | Finite observation |
+| Total stopping time and primitive roots across similar-sized odd starts | Untested hypothesis |
 
 ---
 
@@ -234,16 +240,27 @@ collatz_rupert_delay_embedding/
 
 ### Multiplicative order
 
-ord_n(a) is the smallest positive integer m such that a^m ≡ 1 (mod n).
+When gcd(a, n) = 1, ord_n(a) is the smallest positive integer m such that a^m ≡ 1 (mod n).
 If ord_n(a) = φ(n), then a is a **primitive root** mod n.
 
-### The open problem
+### Which invariant measure?
 
-The deepest version of this connection remains conjectural: if the Collatz conjecture
-is true and a natural invariant measure exists on the attractor visible in the 3-D
-delay embedding, that measure should be expressible in terms of a totient-weighted
-Dirichlet series over the 2-adic integers. This sits at the boundary of ergodic
-theory and analytic number theory and is an active area of research.
+The odd-to-odd Syracuse map preserves uniform probability on the odd
+2-adic integers. The map plotted here counts every halving. Sampling
+uniform odd 2-adic starts and counting all visits up to but excluding
+the next odd term gives the plotted rule an invariant probability with
+mass 2/3 on even inputs and 1/3 on odd inputs.
+
+[Definition, totient-weighted series and proof](docs/INVARIANT_MEASURE.md)
+
+The totient weights reduce to a geometric law. This calculation is
+independent of the Collatz conjecture. The specific orbit of 27 reaches
+the cycle 1 → 4 → 2 → 1. Its long-run average, if continued, is supported
+on three points. The finite delay plot supplies no evidence for a new
+invariant distribution.
+
+Run the [finite checks](tests/test_rupert_math.py) from the repository root
+with `python3 -m unittest discover -s tests -v`.
 
 ---
 
